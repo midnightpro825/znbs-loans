@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZNBS - Business Loan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background: #f4f7fc; padding-top: 80px; }
+        .navbar-custom { background: #1a2632; padding: 15px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); position: fixed; top: 0; left: 0; right: 0; z-index: 1000; }
+        .navbar-custom .navbar-brand { font-weight: 800; font-size: 24px; color: #fff; }
+        .navbar-custom .navbar-brand span { color: #ff8303; }
+        .btn-login-nav { background: #ff8303; color: #fff !important; border: none; padding: 8px 25px; border-radius: 30px; font-weight: 600; transition: 0.3s; text-decoration: none !important; display: inline-block; }
+        .btn-login-nav:hover { background: #e07000; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255,131,3,0.3); color: #fff !important; }
+        .loan-detail-hero { background: linear-gradient(135deg, #1a2632 0%, #2c3e50 100%); color: #fff; padding: 60px 0; }
+        .loan-detail-hero h1 { font-weight: 800; }
+        .loan-detail-hero h1 span { color: #ff8303; }
+        .loan-detail-hero .badge-rate { background: #9b59b6; padding: 8px 20px; border-radius: 30px; font-weight: 600; display: inline-block; }
+        .loan-content { padding: 60px 0; }
+        .requirement-list { list-style: none; padding: 0; }
+        .requirement-list li { padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+        .requirement-list li i { color: #ff8303; width: 25px; }
+        .btn-apply-now { background: #9b59b6; color: #fff; border: none; padding: 15px 50px; border-radius: 30px; font-weight: 700; font-size: 18px; transition: 0.3s; width: 100%; }
+        .btn-apply-now:hover { background: #7d3c98; transform: translateY(-3px); box-shadow: 0 10px 30px rgba(155,89,182,0.3); }
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; box-shadow: 0 8px 25px rgba(37,211,102,0.4); z-index: 999; text-decoration: none; transition: 0.3s; }
+        .whatsapp-float:hover { transform: scale(1.1); color: white; }
+        .notification-popup { position: fixed; top: 20px; right: 20px; background: #fff; border-radius: 12px; padding: 20px 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); z-index: 9999; display: none; max-width: 400px; border-left: 5px solid #9b59b6; animation: slideIn 0.5s ease; }
+        @keyframes slideIn { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        .footer { background: #1a2632; color: rgba(255,255,255,0.8); padding: 40px 0 20px; margin-top: 40px; }
+        .footer .copyright { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; margin-top: 20px; text-align: center; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-building"></i> ZNBS <span>|</span></a>
+            <div class="ms-auto">
+                <a href="login.html" class="btn-login-nav"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="index.html" class="btn-login-nav ms-2" style="background:#6c757d;">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="notification-popup" id="notificationPopup">
+        <div id="notificationContent">
+            <h6 id="notifTitle" style="font-weight:700;margin-bottom:5px;">Success!</h6>
+            <p id="notifMessage" style="margin:0;font-size:14px;color:#555;">Your action was completed successfully.</p>
+        </div>
+    </div>
+
+    <section class="loan-detail-hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h1>💼 Business <span>Loan</span></h1>
+                    <p style="font-size:18px;opacity:0.9;margin:15px 0;">Grow your business with flexible financing options</p>
+                    <span class="badge-rate"><i class="fas fa-percent"></i> 10% APR</span>
+                    <span class="badge-rate" style="background:#2ecc71;margin-left:10px;"><i class="fas fa-clock"></i> Up to 10 years</span>
+                </div>
+                <div class="col-lg-4 text-end">
+                    <h3 style="color:#9b59b6;">Up to K 1,000,000</h3>
+                    <p style="opacity:0.7;">Maximum loan amount</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="loan-content">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h3 style="font-weight:700;color:#1a2632;">Loan Description</h3>
+                    <p style="color:#555;">The ZNBS Business Loan is designed to help entrepreneurs and business owners grow their enterprises. Whether you need working capital, equipment financing, or expansion funds, we provide flexible solutions tailored to your business needs.</p>
+                    
+                    <h4 style="font-weight:700;color:#1a2632;margin-top:30px;">📋 Requirements</h4>
+                    <ul class="requirement-list">
+                        <li><i class="fas fa-check-circle"></i> Valid NRC / Passport</li>
+                        <li><i class="fas fa-check-circle"></i> Business registration certificate</li>
+                        <li><i class="fas fa-check-circle"></i> Business plan</li>
+                        <li><i class="fas fa-check-circle"></i> Financial statements (2 years)</li>
+                        <li><i class="fas fa-check-circle"></i> Bank statements (6 months)</li>
+                        <li><i class="fas fa-check-circle"></i> Tax clearance certificate</li>
+                    </ul>
+
+                    <h4 style="font-weight:700;color:#1a2632;margin-top:30px;">📊 Features</h4>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div style="background:#f8f9fa;padding:15px;border-radius:10px;">
+                                <i class="fas fa-percent" style="color:#9b59b6;font-size:24px;"></i>
+                                <h6 style="font-weight:600;margin:5px 0;">Competitive Rates</h6>
+                                <p style="font-size:13px;color:#6c757d;margin:0;">Starting from 10% APR</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div style="background:#f8f9fa;padding:15px;border-radius:10px;">
+                                <i class="fas fa-clock" style="color:#9b59b6;font-size:24px;"></i>
+                                <h6 style="font-weight:600;margin:5px 0;">Long Terms</h6>
+                                <p style="font-size:13px;color:#6c757d;margin:0;">Up to 10 years repayment</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div style="background:#f8f9fa;padding:15px;border-radius:10px;">
+                                <i class="fas fa-coins" style="color:#9b59b6;font-size:24px;"></i>
+                                <h6 style="font-weight:600;margin:5px 0;">High Limit</h6>
+                                <p style="font-size:13px;color:#6c757d;margin:0;">Up to K 1,000,000</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div style="background:#f8f9fa;padding:15px;border-radius:10px;">
+                                <i class="fas fa-user-check" style="color:#9b59b6;font-size:24px;"></i>
+                                <h6 style="font-weight:600;margin:5px 0;">Flexible Use</h6>
+                                <p style="font-size:13px;color:#6c757d;margin:0;">Working capital, equipment, expansion</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div style="background:#fff;border-radius:16px;padding:30px;box-shadow:0 4px 20px rgba(0,0,0,0.08);position:sticky;top:100px;">
+                        <h5 style="font-weight:700;color:#1a2632;">Apply Now</h5>
+                        <p style="font-size:14px;color:#6c757d;">Grow your business today</p>
+                        <button class="btn-apply-now w-100" onclick="applyLoan('Business')"><i class="fas fa-paper-plane"></i> Apply Now</button>
+                        <hr>
+                        <p style="font-size:12px;color:#6c757d;text-align:center;margin:0;"><i class="fas fa-shield-alt"></i> Secure & Confidential</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container"><div class="copyright"><p>&copy; 2026 ZNBS. All rights reserved. | WhatsApp: +260765921176</p></div></div>
+    </footer>
+
+    <a href="https://wa.me/260765921176" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function showNotification(title, message, type = 'info') {
+            const popup = document.getElementById('notificationPopup');
+            document.getElementById('notifTitle').textContent = title;
+            document.getElementById('notifMessage').textContent = message;
+            popup.className = 'notification-popup ' + type;
+            popup.style.display = 'block';
+            setTimeout(() => { popup.style.display = 'none'; }, 5000);
+        }
+
+        function applyLoan(loanType) {
+            showNotification('✅ Application Started!', `Your ${loanType} Loan application has been initiated.`, 'success');
+            setTimeout(() => {
+                window.location.href = 'loan-application.html?type=business&name=Business+Loan';
+            }, 2000);
+        }
+
+        console.log('🏦 Business Loan Page | WhatsApp: +260765921176');
+    </script>
+</body>
+</html>

@@ -1,0 +1,1446 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZNBS - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #f0f2f5;
+            color: #1a2632;
+            overflow-x: hidden;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 260px;
+            height: 100vh;
+            background: #1a2632;
+            color: #fff;
+            padding: 20px 0;
+            overflow-y: auto;
+            z-index: 1000;
+            transition: 0.3s;
+        }
+        .sidebar .brand {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+        }
+        .sidebar .brand h3 {
+            font-weight: 800;
+            color: #fff;
+        }
+        .sidebar .brand h3 span { color: #ff8303; }
+        .sidebar .brand p {
+            font-size: 12px;
+            opacity: 0.6;
+            margin: 0;
+        }
+        
+        .sidebar .user-profile {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .sidebar .user-profile .avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #ff8303;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 auto 10px;
+            color: #fff;
+        }
+        .sidebar .user-profile .name {
+            font-weight: 600;
+            font-size: 15px;
+        }
+        .sidebar .user-profile .phone {
+            font-size: 12px;
+            opacity: 0.6;
+        }
+
+        .sidebar .nav-menu {
+            padding: 10px 0;
+        }
+        .sidebar .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+            font-size: 14px;
+        }
+        .sidebar .nav-item:hover {
+            background: rgba(255,131,3,0.1);
+            color: #fff;
+        }
+        .sidebar .nav-item.active {
+            background: rgba(255,131,3,0.15);
+            color: #ff8303;
+            border-left-color: #ff8303;
+        }
+        .sidebar .nav-item i {
+            width: 24px;
+            margin-right: 12px;
+            font-size: 16px;
+        }
+        .sidebar .nav-item .badge-nav {
+            margin-left: auto;
+            background: #ff8303;
+            color: #fff;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            margin-left: 260px;
+            padding: 20px 30px;
+            min-height: 100vh;
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            background: #fff;
+            border-radius: 16px;
+            padding: 15px 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .top-bar .page-title h4 {
+            font-weight: 700;
+            color: #1a2632;
+            margin: 0;
+        }
+        .top-bar .page-title h4 span { color: #ff8303; }
+        .top-bar .page-title p {
+            color: #6c757d;
+            font-size: 13px;
+            margin: 0;
+        }
+        .top-bar .top-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .btn-logout {
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .btn-logout:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+        .notification-bell {
+            position: relative;
+            color: #1a2632;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .notification-bell:hover { color: #ff8303; }
+        .notification-bell .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #e74c3c;
+            color: #fff;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+        .notification-dropdown {
+            display: none;
+            position: absolute;
+            top: 40px;
+            right: 0;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.14);
+            width: 320px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 0.5rem 0;
+            z-index: 1100;
+        }
+        .notification-dropdown.show { display: block; }
+        .notification-dropdown .notif-item {
+            padding: 0.8rem 1.2rem;
+            border-bottom: 1px solid #f5f5f5;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .notification-dropdown .notif-item:hover { background: #f8f9fa; }
+        .notification-dropdown .notif-item .notif-title {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #36454f;
+        }
+        .notification-dropdown .notif-item .notif-time {
+            font-size: 0.7rem;
+            color: #999;
+        }
+        .notification-dropdown .notif-item .notif-desc {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* ===== STAT CARDS ===== */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+        .stat-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            border-left: 4px solid #ff8303;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        .stat-card .stat-icon {
+            font-size: 28px;
+            color: #ff8303;
+            margin-bottom: 6px;
+        }
+        .stat-card .stat-number {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a2632;
+        }
+        .stat-card .stat-label {
+            font-size: 13px;
+            color: #6c757d;
+            font-weight: 500;
+        }
+        .stat-card .stat-change {
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .stat-card .stat-change.up { color: #27ae60; }
+        .stat-card .stat-change.down { color: #e74c3c; }
+        .stat-card.green { border-left-color: #27ae60; }
+        .stat-card.green .stat-icon { color: #27ae60; }
+        .stat-card.red { border-left-color: #e74c3c; }
+        .stat-card.red .stat-icon { color: #e74c3c; }
+        .stat-card.blue { border-left-color: #3498db; }
+        .stat-card.blue .stat-icon { color: #3498db; }
+        .stat-card.purple { border-left-color: #9b59b6; }
+        .stat-card.purple .stat-icon { color: #9b59b6; }
+
+        /* ===== SECTION TITLE ===== */
+        .section-title {
+            font-weight: 700;
+            color: #1a2632;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .section-title span { color: #ff8303; }
+        .section-title .view-all {
+            font-size: 13px;
+            color: #ff8303;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ===== ACCOUNT CARDS ===== */
+        .account-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .account-card-mini {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 16px;
+            border: 2px solid transparent;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .account-card-mini:hover {
+            border-color: #ff8303;
+            transform: translateY(-3px);
+        }
+        .account-card-mini .acc-name {
+            font-weight: 600;
+            font-size: 13px;
+            color: #1a2632;
+        }
+        .account-card-mini .acc-number {
+            font-size: 12px;
+            color: #6c757d;
+            font-family: monospace;
+        }
+        .account-card-mini .acc-balance {
+            font-weight: 700;
+            font-size: 18px;
+            color: #1a2632;
+        }
+        .account-card-mini .acc-balance .currency {
+            font-size: 14px;
+            color: #ff8303;
+        }
+
+        /* ===== LOAN CARDS ===== */
+        .loan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .loan-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            transition: 0.3s;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        .loan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+        .loan-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            border-color: #ff8303;
+        }
+        .loan-card .loan-icon { font-size: 32px; margin-bottom: 8px; }
+        .loan-card .loan-name { font-weight: 700; font-size: 16px; color: #1a2632; }
+        .loan-card .loan-desc { font-size: 13px; color: #6c757d; }
+        .loan-card .loan-meta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 12px;
+            color: #555;
+            margin: 8px 0;
+        }
+        .loan-card .loan-meta span i { color: #ff8303; width: 16px; }
+        .btn-apply {
+            background: #ff8303;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 13px;
+            transition: 0.3s;
+            cursor: pointer;
+            width: 100%;
+        }
+        .btn-apply:hover {
+            background: #e07000;
+            transform: translateY(-2px);
+        }
+        .loan-card.mortgage::before { background: #27ae60; }
+        .loan-card.personal::before { background: #3498db; }
+        .loan-card.business::before { background: #9b59b6; }
+        .loan-card.education::before { background: #f39c12; }
+        .loan-card.savings::before { background: #1abc9c; }
+        .loan-card.salary::before { background: #e67e22; }
+        .loan-card.building::before { background: #d35400; }
+        .loan-card.friendly::before { background: #2ecc71; }
+
+        /* ===== QUICK ACTIONS ===== */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .quick-action-btn {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 15px 10px;
+            text-align: center;
+            transition: 0.3s;
+            cursor: pointer;
+            color: #1a2632;
+            text-decoration: none;
+        }
+        .quick-action-btn:hover {
+            border-color: #ff8303;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .quick-action-btn i { font-size: 24px; color: #ff8303; display: block; margin-bottom: 5px; }
+        .quick-action-btn span { font-size: 12px; font-weight: 600; }
+
+        /* ===== TRANSACTIONS ===== */
+        .tx-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tx-item:hover { background: #f8f9fa; padding-left: 8px; border-radius: 8px; }
+        .tx-item:last-child { border-bottom: none; }
+        .tx-item .tx-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 14px;
+            flex-shrink: 0;
+        }
+        .tx-item .tx-icon.credit { background: #e8f8f0; color: #27ae60; }
+        .tx-item .tx-icon.debit { background: #fde8e8; color: #e74c3c; }
+        .tx-item .tx-icon.transfer { background: #e8f0fe; color: #3498db; }
+        .tx-item .tx-icon.bill { background: #fef9e7; color: #f39c12; }
+        .tx-item .tx-info { flex: 1; }
+        .tx-item .tx-info .tx-name { font-weight: 600; font-size: 14px; }
+        .tx-item .tx-info .tx-date { font-size: 12px; color: #6c757d; }
+        .tx-item .tx-info .tx-category {
+            font-size: 11px;
+            background: #f0f0f0;
+            padding: 1px 10px;
+            border-radius: 999px;
+            display: inline-block;
+        }
+        .tx-item .tx-amount { font-weight: 700; font-size: 15px; }
+        .tx-item .tx-amount.credit { color: #27ae60; }
+        .tx-item .tx-amount.debit { color: #e74c3c; }
+
+        /* ===== CHART CONTAINERS ===== */
+        .chart-container {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            margin-bottom: 20px;
+        }
+        .chart-container .chart-title {
+            font-weight: 700;
+            color: #1a2632;
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+        .chart-container .chart-title i {
+            color: #ff8303;
+            margin-right: 8px;
+        }
+
+        /* ===== MODALS ===== */
+        .modal-content {
+            border-radius: 16px;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .modal-header {
+            border-bottom: 1px solid #f0f0f0;
+            padding: 1.2rem 1.5rem;
+        }
+        .modal-header .modal-title {
+            font-weight: 700;
+            color: #1a2632;
+        }
+        .modal-body { padding: 1.5rem; max-height: 70vh; overflow-y: auto; }
+        .modal-footer {
+            border-top: 1px solid #f0f0f0;
+            padding: 1rem 1.5rem;
+        }
+        .form-label { font-weight: 600; font-size: 14px; color: #1a2632; }
+        .form-control, .form-select {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 10px 14px;
+            transition: 0.3s;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #ff8303;
+            box-shadow: 0 0 0 3px rgba(255,131,3,0.1);
+        }
+        .btn-modal-primary {
+            background: #ff8303;
+            color: #fff;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-modal-primary:hover {
+            background: #e07000;
+            transform: translateY(-2px);
+        }
+        .btn-modal-secondary {
+            background: #f8f9fa;
+            color: #555;
+            border: 1px solid #dee2e6;
+            padding: 10px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-modal-secondary:hover { background: #e9ecef; }
+
+        /* ===== WHATSAPP FLOAT ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 8px 25px rgba(37,211,102,0.4);
+            z-index: 999;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            color: white;
+            box-shadow: 0 8px 30px rgba(37,211,102,0.6);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .sidebar { width: 220px; }
+            .main-content { margin-left: 220px; padding: 15px; }
+        }
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 10px 0;
+            }
+            .main-content { margin-left: 0; padding: 15px; }
+            .sidebar .nav-menu { display: flex; flex-wrap: wrap; padding: 0 10px; }
+            .sidebar .nav-item { padding: 8px 14px; font-size: 13px; }
+            .sidebar .user-profile { display: none; }
+            .sidebar .brand { padding: 10px 20px; }
+            .stat-grid { grid-template-columns: 1fr 1fr; }
+            .loan-grid { grid-template-columns: 1fr; }
+            .account-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) {
+            .stat-grid { grid-template-columns: 1fr; }
+            .account-grid { grid-template-columns: 1fr; }
+            .quick-actions { grid-template-columns: 1fr 1fr; }
+            .whatsapp-float { width: 50px; height: 50px; font-size: 26px; bottom: 20px; right: 20px; }
+            .top-bar { flex-direction: column; align-items: start; }
+            .notification-dropdown { width: 280px; right: -60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <div class="sidebar" id="sidebar">
+        <div class="brand">
+            <h3><i class="fas fa-building"></i> ZNBS <span>|</span></h3>
+            <p>Zambia National Building Society</p>
+        </div>
+        
+        <div class="user-profile">
+            <div class="avatar" id="userAvatar">U</div>
+            <div class="name" id="userName">User</div>
+            <div class="phone" id="userPhone">+260 971234567</div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active" onclick="showSection('dashboard')">
+                <i class="fas fa-th-large"></i> Dashboard
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('accounts')">
+                <i class="fas fa-wallet"></i> Accounts
+                <span class="badge-nav">3</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('transactions')">
+                <i class="fas fa-arrow-right-arrow-left"></i> Transactions
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('payments')">
+                <i class="fas fa-credit-card"></i> Payments
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('loans')">
+                <i class="fas fa-hand-holding-dollar"></i> Loans
+                <span class="badge-nav">8</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('analytics')">
+                <i class="fas fa-chart-line"></i> Analytics
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('settings')">
+                <i class="fas fa-gear"></i> Settings
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('support')">
+                <i class="fas fa-headset"></i> Support
+            </a>
+        </nav>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-content" id="mainContent">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="page-title">
+                <h4><span>Dashboard</span></h4>
+                <p>Welcome back! Here's your financial overview</p>
+            </div>
+            <div class="top-actions">
+                <span style="font-size:13px;color:#6c757d;">
+                    <i class="fas fa-calendar"></i> <span id="currentDate"></span>
+                </span>
+                <div style="position:relative;display:inline-block;">
+                    <span class="notification-bell" onclick="toggleNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge" id="notifBadge">3</span>
+                    </span>
+                    <div class="notification-dropdown" id="notifDropdown">
+                        <div class="notif-item">
+                            <div class="notif-title">💳 New Transaction</div>
+                            <div class="notif-desc">K 1,200 received from John Doe</div>
+                            <div class="notif-time">2 mins ago</div>
+                        </div>
+                        <div class="notif-item">
+                            <div class="notif-title">✅ Loan Approved</div>
+                            <div class="notif-desc">Your Mortgage Loan has been approved</div>
+                            <div class="notif-time">1 hour ago</div>
+                        </div>
+                        <div class="notif-item">
+                            <div class="notif-title">📊 Monthly Report</div>
+                            <div class="notif-desc">Your monthly statement is ready</div>
+                            <div class="notif-time">3 hours ago</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-logout" onclick="logoutUser()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== SECTION: DASHBOARD ===== -->
+        <div id="section-dashboard">
+            <!-- Stats -->
+            <div class="stat-grid">
+                <div class="stat-card" onclick="alert('Total Balance: K 12,450.00')">
+                    <div class="stat-icon"><i class="fas fa-wallet"></i></div>
+                    <div class="stat-number">K 12,450</div>
+                    <div class="stat-label">Total Balance</div>
+                    <div class="stat-change up">↑ 2.4% this month</div>
+                </div>
+                <div class="stat-card green" onclick="alert('Total Income: K 3,200.00')">
+                    <div class="stat-icon"><i class="fas fa-arrow-up"></i></div>
+                    <div class="stat-number">K 3,200</div>
+                    <div class="stat-label">Income</div>
+                    <div class="stat-change up">↑ 12.5%</div>
+                </div>
+                <div class="stat-card red" onclick="alert('Total Expenses: K 1,850.00')">
+                    <div class="stat-icon"><i class="fas fa-arrow-down"></i></div>
+                    <div class="stat-number">K 1,850</div>
+                    <div class="stat-label">Expenses</div>
+                    <div class="stat-change down">↓ 3.1%</div>
+                </div>
+                <div class="stat-card blue" onclick="alert('Savings: K 7,400.00')">
+                    <div class="stat-icon"><i class="fas fa-piggy-bank"></i></div>
+                    <div class="stat-number">K 7,400</div>
+                    <div class="stat-label">Savings</div>
+                    <div class="stat-change up">↑ 5.8%</div>
+                </div>
+                <div class="stat-card purple" onclick="alert('Active Loans: 2')">
+                    <div class="stat-icon"><i class="fas fa-hand-holding-dollar"></i></div>
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">Active Loans</div>
+                    <div class="stat-change up">↑ 2 loans active</div>
+                </div>
+            </div>
+
+            <!-- Accounts -->
+            <div class="section-title">
+                <span>My <span>Accounts</span></span>
+                <a href="#" class="view-all" onclick="showSection('accounts')">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="account-grid">
+                <div class="account-card-mini" onclick="alert('Savings Account\nBalance: K 7,450.00\nAccount: ZNBS-001-4812')">
+                    <div class="acc-name"><i class="fas fa-piggy-bank" style="color:#ff8303;"></i> Savings Account</div>
+                    <div class="acc-number">• • • • 4 8 1 2</div>
+                    <div class="acc-balance"><span class="currency">K</span> 7,450.00</div>
+                </div>
+                <div class="account-card-mini" onclick="alert('Salary Account\nBalance: K 5,000.00\nAccount: ZNBS-002-7351')">
+                    <div class="acc-name"><i class="fas fa-credit-card" style="color:#3498db;"></i> Salary Account</div>
+                    <div class="acc-number">• • • • 7 3 5 1</div>
+                    <div class="acc-balance"><span class="currency">K</span> 5,000.00</div>
+                </div>
+                <div class="account-card-mini" onclick="alert('Investment Account\nBalance: K 12,000.00\nAccount: ZNBS-003-9024')">
+                    <div class="acc-name"><i class="fas fa-chart-line" style="color:#27ae60;"></i> Investment Account</div>
+                    <div class="acc-number">• • • • 9 0 2 4</div>
+                    <div class="acc-balance"><span class="currency">K</span> 12,000.00</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="section-title"><span>Quick <span>Actions</span></span></div>
+            <div class="quick-actions">
+                <div class="quick-action-btn" onclick="openModal('transferModal')">
+                    <i class="fas fa-exchange-alt"></i><span>Send Money</span>
+                </div>
+                <div class="quick-action-btn" onclick="openModal('mobileMoneyModal')">
+                    <i class="fas fa-mobile-alt"></i><span>Mobile Money</span>
+                </div>
+                <div class="quick-action-btn" onclick="openModal('billPaymentModal')">
+                    <i class="fas fa-file-invoice"></i><span>Pay Bills</span>
+                </div>
+                <div class="quick-action-btn" onclick="openModal('airtimeModal')">
+                    <i class="fas fa-phone"></i><span>Buy Airtime</span>
+                </div>
+                <div class="quick-action-btn" onclick="openModal('loanModal')">
+                    <i class="fas fa-hand-holding-dollar"></i><span>Apply Loan</span>
+                </div>
+                <div class="quick-action-btn" onclick="openModal('statementModal')">
+                    <i class="fas fa-file-invoice"></i><span>Statements</span>
+                </div>
+                <div class="quick-action-btn" onclick="window.location.href='https://wa.me/260765921176'">
+                    <i class="fas fa-headset"></i><span>Support</span>
+                </div>
+                <div class="quick-action-btn" onclick="alert('🏦 Branch Locator\n\nFind nearest ZNBS branch\n\nLusaka: Cairo Road\nKitwe: Freedom Park\nNdola: Broadway\nLivingstone: Mosi-oa-Tunya')">
+                    <i class="fas fa-map-marker-alt"></i><span>Branch Locator</span>
+                </div>
+            </div>
+
+            <!-- Loan Products -->
+            <div class="section-title">
+                <span>Loan <span>Products</span></span>
+                <a href="#" class="view-all" onclick="showSection('loans')">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="loan-grid">
+                <div class="loan-card mortgage">
+                    <div class="loan-icon">🏠</div>
+                    <div class="loan-name">Mortgage Loan</div>
+                    <div class="loan-desc">Buy your dream home with affordable payments</div>
+                    <div class="loan-meta"><span><i class="fas fa-percent"></i> 8.5% APR</span><span><i class="fas fa-clock"></i> 30 years</span></div>
+                    <button class="btn-apply" onclick="applyLoan('mortgage')">Apply Now</button>
+                </div>
+                <div class="loan-card personal">
+                    <div class="loan-icon">👤</div>
+                    <div class="loan-name">Personal Loan</div>
+                    <div class="loan-desc">Quick cash for personal needs and emergencies</div>
+                    <div class="loan-meta"><span><i class="fas fa-percent"></i> 12% APR</span><span><i class="fas fa-clock"></i> 5 years</span></div>
+                    <button class="btn-apply" onclick="applyLoan('personal')">Apply Now</button>
+                </div>
+                <div class="loan-card business">
+                    <div class="loan-icon">💼</div>
+                    <div class="loan-name">Business Loan</div>
+                    <div class="loan-desc">Grow your business with flexible financing</div>
+                    <div class="loan-meta"><span><i class="fas fa-percent"></i> 10% APR</span><span><i class="fas fa-clock"></i> 10 years</span></div>
+                    <button class="btn-apply" onclick="applyLoan('business')">Apply Now</button>
+                </div>
+                <div class="loan-card education">
+                    <div class="loan-icon">🎓</div>
+                    <div class="loan-name">Education Loan</div>
+                    <div class="loan-desc">Fund your education or your children's future</div>
+                    <div class="loan-meta"><span><i class="fas fa-percent"></i> 6% APR</span><span><i class="fas fa-clock"></i> 15 years</span></div>
+                    <button class="btn-apply" onclick="applyLoan('education')">Apply Now</button>
+                </div>
+                <div class="loan-card savings">
+                    <div class="loan-icon">💰</div>
+                    <div class="loan-name">Savings Loan</div>
+                    <div class="loan-desc">Borrow against your savings with low interest</div>
+                    <div class="loan-meta"><span><i class="fas fa-percent"></i> 5% APR</span><span><i class="fas fa-clock"></i> 3 years</span></div>
+                    <button class="btn-apply" onclick="applyLoan('savings')">Apply Now</button>
+                </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="section-title">
+                <span>Recent <span>Transactions</span></span>
+                <a href="#" class="view-all" onclick="showSection('transactions')">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="card-custom" style="background:#fff;border-radius:16px;padding:0 20px;box-shadow:0 2px 12px rgba(0,0,0,0.04);">
+                <div class="tx-item" onclick="alert('Transaction Details\n\nType: Credit\nAmount: +K 3,200.00\nDescription: Salary Deposit\nDate: Today, 09:30 AM\nStatus: Completed')">
+                    <div class="tx-icon credit"><i class="fas fa-arrow-up"></i></div>
+                    <div class="tx-info">
+                        <div class="tx-name">Salary Deposit</div>
+                        <div class="tx-date">Today, 09:30 AM</div>
+                        <span class="tx-category">Income</span>
+                    </div>
+                    <div class="tx-amount credit">+K 3,200.00</div>
+                </div>
+                <div class="tx-item" onclick="alert('Transaction Details\n\nType: Debit\nAmount: -K 450.00\nDescription: Transfer to Savings\nDate: Yesterday, 2:15 PM\nStatus: Completed')">
+                    <div class="tx-icon debit"><i class="fas fa-arrow-down"></i></div>
+                    <div class="tx-info">
+                        <div class="tx-name">Transfer to Savings</div>
+                        <div class="tx-date">Yesterday, 2:15 PM</div>
+                        <span class="tx-category">Transfer</span>
+                    </div>
+                    <div class="tx-amount debit">-K 450.00</div>
+                </div>
+                <div class="tx-item" onclick="alert('Transaction Details\n\nType: Credit\nAmount: +K 1,200.00\nDescription: Freelance Payment\nDate: Jan 25, 2026\nStatus: Completed')">
+                    <div class="tx-icon credit"><i class="fas fa-arrow-up"></i></div>
+                    <div class="tx-info">
+                        <div class="tx-name">Freelance Payment</div>
+                        <div class="tx-date">Jan 25, 2026</div>
+                        <span class="tx-category">Income</span>
+                    </div>
+                    <div class="tx-amount credit">+K 1,200.00</div>
+                </div>
+                <div class="tx-item" onclick="alert('Transaction Details\n\nType: Bill\nAmount: -K 180.00\nDescription: ZESCO Bill Payment\nDate: Jan 24, 2026\nStatus: Completed')">
+                    <div class="tx-icon bill"><i class="fas fa-bolt"></i></div>
+                    <div class="tx-info">
+                        <div class="tx-name">ZESCO Bill Payment</div>
+                        <div class="tx-date">Jan 24, 2026</div>
+                        <span class="tx-category">Bill</span>
+                    </div>
+                    <div class="tx-amount debit">-K 180.00</div>
+                </div>
+                <div class="tx-item" onclick="alert('Transaction Details\n\nType: Debit\nAmount: -K 50.00\nDescription: Mobile Recharge\nDate: Jan 23, 2026\nStatus: Completed')">
+                    <div class="tx-icon debit"><i class="fas fa-arrow-down"></i></div>
+                    <div class="tx-info">
+                        <div class="tx-name">Mobile Recharge</div>
+                        <div class="tx-date">Jan 23, 2026</div>
+                        <span class="tx-category">Airtime</span>
+                    </div>
+                    <div class="tx-amount debit">-K 50.00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SECTION: ACCOUNTS ===== -->
+        <div id="section-accounts" style="display:none;">
+            <h4 class="mb-3">My <span style="color:#ff8303;">Accounts</span></h4>
+            <p class="text-muted mb-4">Overview of all your accounts</p>
+            <div class="account-grid">
+                <div class="account-card-mini" onclick="alert('Savings Account\nBalance: K 7,450.00\nAccount: ZNBS-001-4812\nStatus: Active\nInterest: 4.5%')">
+                    <div class="acc-name"><i class="fas fa-piggy-bank" style="color:#ff8303;"></i> Savings Account</div>
+                    <div class="acc-number">ZNBS-001-4812</div>
+                    <div class="acc-balance"><span class="currency">K</span> 7,450.00</div>
+                    <span class="badge bg-success">Active</span>
+                </div>
+                <div class="account-card-mini" onclick="alert('Salary Account\nBalance: K 5,000.00\nAccount: ZNBS-002-7351\nStatus: Active')">
+                    <div class="acc-name"><i class="fas fa-credit-card" style="color:#3498db;"></i> Salary Account</div>
+                    <div class="acc-number">ZNBS-002-7351</div>
+                    <div class="acc-balance"><span class="currency">K</span> 5,000.00</div>
+                    <span class="badge bg-success">Active</span>
+                </div>
+                <div class="account-card-mini" onclick="alert('Investment Account\nBalance: K 12,000.00\nAccount: ZNBS-003-9024\nStatus: Active')">
+                    <div class="acc-name"><i class="fas fa-chart-line" style="color:#27ae60;"></i> Investment Account</div>
+                    <div class="acc-number">ZNBS-003-9024</div>
+                    <div class="acc-balance"><span class="currency">K</span> 12,000.00</div>
+                    <span class="badge bg-success">Active</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SECTION: TRANSACTIONS ===== -->
+        <div id="section-transactions" style="display:none;">
+            <h4 class="mb-3">Transaction <span style="color:#ff8303;">History</span></h4>
+            <div class="row g-3 mb-4">
+                <div class="col-md-4"><input type="text" class="form-control" placeholder="🔍 Search transactions..." id="txSearch" onkeyup="searchTransactions()"></div>
+                <div class="col-md-4"><select class="form-select" id="txFilter" onchange="filterTransactions()"><option value="all">All Types</option><option value="income">Income</option><option value="expense">Expenses</option><option value="transfer">Transfers</option><option value="bill">Bills</option></select></div>
+                <div class="col-md-4"><input type="date" class="form-control" id="txDate" onchange="filterTransactions()"></div>
+            </div>
+            <div style="background:#fff;border-radius:16px;padding:0 20px;box-shadow:0 2px 12px rgba(0,0,0,0.04);" id="transactionList">
+                <div class="tx-item"><div class="tx-icon credit"><i class="fas fa-arrow-up"></i></div><div class="tx-info"><div class="tx-name">Salary Deposit</div><div class="tx-date">Today, 09:30 AM</div><span class="tx-category">Income</span></div><div class="tx-amount credit">+K 3,200.00</div></div>
+                <div class="tx-item"><div class="tx-icon debit"><i class="fas fa-arrow-down"></i></div><div class="tx-info"><div class="tx-name">Transfer to Savings</div><div class="tx-date">Yesterday, 2:15 PM</div><span class="tx-category">Transfer</span></div><div class="tx-amount debit">-K 450.00</div></div>
+                <div class="tx-item"><div class="tx-icon credit"><i class="fas fa-arrow-up"></i></div><div class="tx-info"><div class="tx-name">Freelance Payment</div><div class="tx-date">Jan 25, 2026</div><span class="tx-category">Income</span></div><div class="tx-amount credit">+K 1,200.00</div></div>
+                <div class="tx-item"><div class="tx-icon bill"><i class="fas fa-bolt"></i></div><div class="tx-info"><div class="tx-name">ZESCO Bill Payment</div><div class="tx-date">Jan 24, 2026</div><span class="tx-category">Bill</span></div><div class="tx-amount debit">-K 180.00</div></div>
+                <div class="tx-item"><div class="tx-icon debit"><i class="fas fa-arrow-down"></i></div><div class="tx-info"><div class="tx-name">Mobile Recharge</div><div class="tx-date">Jan 23, 2026</div><span class="tx-category">Airtime</span></div><div class="tx-amount debit">-K 50.00</div></div>
+                <div class="tx-item"><div class="tx-icon credit"><i class="fas fa-arrow-up"></i></div><div class="tx-info"><div class="tx-name">Investment Return</div><div class="tx-date">Jan 20, 2026</div><span class="tx-category">Income</span></div><div class="tx-amount credit">+K 750.00</div></div>
+            </div>
+            <div class="mt-3 text-center">
+                <button class="btn btn-outline-primary" onclick="alert('📄 Downloading PDF statement...')"><i class="fas fa-download"></i> Download PDF</button>
+                <button class="btn btn-outline-success ms-2" onclick="alert('📊 Exporting CSV...')"><i class="fas fa-file-excel"></i> Export CSV</button>
+            </div>
+        </div>
+
+        <!-- ===== SECTION: PAYMENTS ===== -->
+        <div id="section-payments" style="display:none;">
+            <h4 class="mb-3">Payments <span style="color:#ff8303;">Hub</span></h4>
+            <p class="text-muted mb-4">Send money, pay bills, buy airtime and more</p>
+            <div class="row g-4">
+                <div class="col-md-6"><div class="card-custom" style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,0.04);cursor:pointer;" onclick="openModal('transferModal')"><div class="text-center"><i class="fas fa-exchange-alt" style="font-size:48px;color:#ff8303;"></i><h5 class="mt-2">Send Money</h5><p class="text-muted">Transfer to other accounts</p></div></div></div>
+                <div class="col-md-6"><div class="card-custom" style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,0.04);cursor:pointer;" onclick="openModal('mobileMoneyModal')"><div class="text-center"><i class="fas fa-mobile-alt" style="font-size:48px;color:#27ae60;"></i><h5 class="mt-2">Mobile Money</h5><p class="text-muted">MTN, Airtel, Zamtel</p></div></div></div>
+                <div class="col-md-6"><div class="card-custom" style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,0.04);cursor:pointer;" onclick="openModal('billPaymentModal')"><div class="text-center"><i class="fas fa-file-invoice" style="font-size:48px;color:#f39c12;"></i><h5 class="mt-2">Pay Bills</h5><p class="text-muted">ZESCO, Water, DStv</p></div></div></div>
+                <div class="col-md-6"><div class="card-custom" style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,0.04);cursor:pointer;" onclick="openModal('airtimeModal')"><div class="text-center"><i class="fas fa-phone" style="font-size:48px;color:#3498db;"></i><h5 class="mt-2">Buy Airtime</h5><p class="text-muted">All networks supported</p></div></div></div>
+            </div>
+            <div class="mt-4"><div class="card-custom" style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,0.04);"><h6 class="card-title"><i class="fas fa-clock" style="color:#ff8303;"></i> Recent Payments</h6>
+                <div class="tx-item"><div class="tx-icon bill"><i class="fas fa-bolt"></i></div><div class="tx-info"><div class="tx-name">ZESCO Payment</div><div class="tx-date">Today, 10:00 AM</div></div><div class="tx-amount debit">-K 180.00</div></div>
+                <div class="tx-item"><div class="tx-icon transfer"><i class="fas fa-arrow-right"></i></div><div class="tx-info"><div class="tx-name">MTN MoMo - K 50</div><div class="tx-date">Yesterday, 4:00 PM</div></div><div class="tx-amount debit">-K 50.00</div></div>
+            </div></div>
+        </div>
+
+        <!-- ===== SECTION: LOANS ===== -->
+        <div id="section-loans" style="display:none;">
+            <h4 class="mb-3">Loan <span style="color:#ff8303;">Products</span></h4>
+            <p class="text-muted mb-4">Choose from our wide range of loan products</p>
+            <div class="loan-grid">
+                <div class="loan-card mortgage"><div class="loan-icon">🏠</div><div class="loan-name">Mortgage Loan</div><div class="loan-desc">Buy your dream home with affordable payments</div><div class="loan-meta"><span><i class="fas fa-percent"></i> 8.5% APR</span><span><i class="fas fa-clock"></i> 30 years</span></div><button class="btn-apply" onclick="applyLoan('mortgage')">Apply Now</button></div>
+                <div class="loan-card personal"><div class="loan-icon">👤</div><div class="loan-name">Personal Loan</div><div class="loan-desc">Quick cash for personal needs and emergencies</div><div class="loan-meta"><span><i class="fas fa-percent"></i> 12% APR</span><span><i class="fas fa-clock"></i> 5 years</span></div><button class="btn-apply" onclick="applyLoan('personal')">Apply Now</button></div>
+                <div class="loan-card business"><div class="loan-icon">💼</div><div class="loan-name">Business Loan</div><div class="loan-desc">Grow your business with flexible financing</div><div class="loan-meta"><span><i class="fas fa-percent"></i> 10% APR</span><span><i class="fas fa-clock"></i> 10 years</span></div><button class="btn-apply" onclick="applyLoan('business')">Apply Now</button></div>
+                <div class="loan-card education"><div class="loan-icon">🎓</div><div class="loan-name">Education Loan</div><div class="loan-desc">Fund your education or your children's future</div><div class="loan-meta"><span><i class="fas fa-percent"></i> 6% APR</span><span><i class="fas fa-clock"></i> 15 years</span></div><button class="btn-apply" onclick="applyLoan('education')">Apply Now</button></div>
+                <div class="loan-card savings"><div class="loan-icon">💰</div><div class="loan-name">Savings Loan</div><div class="loan-desc">Borrow against your savings with low interest</div><div class="loan-meta"><span><i class="fas fa-percent"></i> 5% APR</span><span><i class="fas fa-clock"></i> 3 years</span></div><button class="btn-apply" onclick="applyLoan('savings')">Apply Now</button></div>
+                <div class="loan-card salary"><div class="loan-icon">💵</div><div class="loan-name">Salary Advance</div><div class="loan-desc">Get paid early with zero interest</div><div class="loan-meta"><span><i class="fas fa-percent"></i> 0% APR</span><span><i class="fas fa-clock"></i> 1 month</span></div><button class="btn-apply" onclick="applyLoan('salary-advance')">Apply Now</button></div>
+                <div class="loan-card building"><div class="loan-icon">🏗️</div><div class="loan-name">Building Materials</div><div class="loan-desc">Finance your construction materials</div><div class="loan-meta"><span><i class="fas fa-percent"></i> 10% APR</span><span><i class="fas fa-clock"></i> 12 months</span></div><button class="btn-apply" onclick="applyLoan('building-materials')">Apply Now</button></div>
+                <div class="loan-card friendly"><div class="loan-icon">🤝</div><div class="loan-name">Friendly Loan</div><div class="loan-desc">Flexible loans for community support</div><div class="loan-meta"><span><i class="fas fa-percent"></i> 7% APR</span><span><i class="fas fa-clock"></i> 24 months</span></div><button class="btn-apply" onclick="applyLoan('friendly')">Apply Now</button></div>
+            </div>
+            <div class="text-center mt-3">
+                <button class="btn btn-success" onclick="alert('📊 Loan Calculator\n\nEnter amount, rate, and term to calculate monthly payments.')"><i class="fas fa-calculator"></i> Loan Calculator</button>
+            </div>
+        </div>
+
+        <!-- ===== SECTION: ANALYTICS ===== -->
+        <div id="section-analytics" style="display:none;">
+            <h4 class="mb-3">Financial <span style="color:#ff8303;">Analytics</span></h4>
+            <p class="text-muted mb-4">Visual insights into your spending and savings</p>
+            <div class="row g-4">
+                <div class="col-lg-6"><div class="chart-container"><div class="chart-title"><i class="fas fa-chart-pie"></i> Spending by Category</div><canvas id="spendingChart" height="250"></canvas></div></div>
+                <div class="col-lg-6"><div class="chart-container"><div class="chart-title"><i class="fas fa-chart-line"></i> Income vs Expenses</div><canvas id="incomeExpenseChart" height="250"></canvas></div></div>
+                <div class="col-lg-6"><div class="chart-container"><div class="chart-title"><i class="fas fa-piggy-bank"></i> Savings Growth</div><canvas id="savingsChart" height="250"></canvas></div></div>
+                <div class="col-lg-6"><div class="chart-container"><div class="chart-title"><i class="fas fa-heart"></i> Financial Health Score</div><div class="text-center py-4"><div style="font-size:72px;font-weight:800;color:#ff8303;">78%</div><p class="text-muted">Good financial health</p><div class="progress" style="height:12px;border-radius:999px;"><div class="progress-bar bg-success" style="width:78%;border-radius:999px;"></div></div></div></div></div>
+            </div>
+        </div>
+
+        <!-- ===== SECTION: SETTINGS ===== -->
+        <div id="section-settings" style="display:none;">
+            <h4 class="mb-3">Account <span style="color:#ff8303;">Settings</span></h4>
+            <p class="text-muted mb-4">Manage your account preferences</p>
+            <div class="row g-4">
+                <div class="col-lg-6"><div class="card-custom" style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,0.04);"><h6 class="card-title"><i class="fas fa-user-edit" style="color:#ff8303;"></i> Profile Information</h6><form onsubmit="alert('✅ Profile updated successfully!');return false;"><div class="mb-3"><label class="form-label">Full Name</label><input type="text" class="form-control" value="John Doe" required></div><div class="mb-3"><label class="form-label">Email</label><input type="email" class="form-control" value="john@example.com" required></div><div class="mb-3"><label class="form-label">Phone</label><input type="tel" class="form-control" value="+260 971 234 567" required></div><button type="submit" class="btn-modal-primary">Save Changes</button></form></div></div>
+                <div class="col-lg-6"><div class="card-custom" style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,0.04);"><h6 class="card-title"><i class="fas fa-lock" style="color:#ff8303;"></i> Security Settings</h6><form onsubmit="alert('🔑 PIN changed successfully!');return false;"><div class="mb-3"><label class="form-label">Current PIN</label><input type="password" class="form-control" placeholder="••••" required></div><div class="mb-3"><label class="form-label">New PIN</label><input type="password" class="form-control" placeholder="Enter new 4-digit PIN" maxlength="4" required></div><div class="mb-3"><label class="form-label">Confirm PIN</label><input type="password" class="form-control" placeholder="Confirm new PIN" maxlength="4" required></div><button type="submit" class="btn-modal-primary">Change PIN</button></form></div></div>
+                <div class="col-lg-6"><div class="card-custom" style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,0.04);"><h6 class="card-title"><i class="fas fa-bell" style="color:#ff8303;"></i> Notification Preferences</h6><div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" checked><label class="form-check-label">Email Notifications</label></div><div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" checked><label class="form-check-label">SMS Alerts</label></div><div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox"><label class="form-check-label">Push Notifications</label></div><button class="btn-modal-primary mt-2" onclick="alert('✅ Notification preferences saved!')">Save Preferences</button></div></div>
+                <div class="col-lg-6"><div class="card-custom" style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,0.04);"><h6 class="card-title"><i class="fas fa-globe" style="color:#ff8303;"></i> Language Settings</h6><div class="mb-3"><label class="form-label">Select Language</label><select class="form-select"><option>English</option><option>Bemba</option><option>Nyanja</option><option>Tonga</option><option>Lozi</option></select></div><button class="btn-modal-primary" onclick="alert('✅ Language updated!')">Save Language</button></div></div>
+            </div>
+        </div>
+
+        <!-- ===== SECTION: SUPPORT ===== -->
+        <div id="section-support" style="display:none;">
+            <h4 class="mb-3">Customer <span style="color:#ff8303;">Support</span></h4>
+            <p class="text-muted mb-4">We're here to help you</p>
+            <div class="row g-4">
+                <div class="col-md-4"><div class="card-custom text-center" style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,0.04);"><i class="fas fa-phone" style="font-size:48px;color:#ff8303;"></i><h5 class="mt-2">Call Us</h5><p class="text-muted">+260 211 123456</p><button class="btn-modal-primary" onclick="alert('📞 Calling +260 211 123456...')">Call Now</button></div></div>
+                <div class="col-md-4"><div class="card-custom text-center" style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,0.04);"><i class="fas fa-envelope" style="font-size:48px;color:#27ae60;"></i><h5 class="mt-2">Email Us</h5><p class="text-muted">info@znbs.co.zm</p><button class="btn-modal-primary" onclick="window.location.href='mailto:info@znbs.co.zm'">Send Email</button></div></div>
+                <div class="col-md-4"><div class="card-custom text-center" style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,0.04);"><i class="fab fa-whatsapp" style="font-size:48px;color:#25D366;"></i><h5 class="mt-2">WhatsApp</h5><p class="text-muted">+260 765 921 176</p><button class="btn-modal-primary" onclick="window.open('https://wa.me/260765921176','_blank')">Chat Now</button></div></div>
+                <div class="col-12"><div class="card-custom" style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,0.04);"><h6 class="card-title"><i class="fas fa-question-circle" style="color:#ff8303;"></i> Frequently Asked Questions</h6>
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">How do I apply for a loan?</button></h2><div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">You can apply for a loan by clicking on the "Loans" section in the sidebar, selecting your preferred loan product, and clicking "Apply Now".</div></div></div>
+                        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">How long does loan approval take?</button></h2><div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Most loans are approved within 48 hours. Some products like Salary Advance are approved within 24 hours.</div></div></div>
+                        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">How do I check my balance?</button></h2><div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Your balance is displayed on the dashboard. You can also check it in the Accounts section.</div></div></div>
+                    </div>
+                </div></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center text-muted small mt-4 pt-3 border-top">
+            &copy; 2026 ZNBS - Zambia National Building Society. All rights reserved. | WhatsApp: +260765921176
+        </div>
+    </div>
+
+    <!-- ===== MODALS ===== -->
+    
+    <!-- Transfer Modal -->
+    <div class="modal fade" id="transferModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title"><i class="fas fa-exchange-alt" style="color:#ff8303;"></i> Send Money</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <form onsubmit="processTransfer(event)">
+                        <div class="mb-3"><label class="form-label">From Account</label><select class="form-select" required><option>Savings Account (K 7,450)</option><option>Salary Account (K 5,000)</option></select></div>
+                        <div class="mb-3"><label class="form-label">To Account</label><select class="form-select" required><option>ZNBS Account</option><option>Other ZNBS Account</option><option>Zanaco</option><option>Stanbic</option></select></div>
+                        <div class="mb-3"><label class="form-label">Account Number</label><input type="text" class="form-control" placeholder="Enter account number" required></div>
+                        <div class="mb-3"><label class="form-label">Amount (ZMW)</label><input type="number" class="form-control" placeholder="0.00" required></div>
+                        <button type="submit" class="btn-modal-primary w-100">Send Money</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Money Modal -->
+    <div class="modal fade" id="mobileMoneyModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title"><i class="fas fa-mobile-alt" style="color:#ff8303;"></i> Mobile Money</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <form onsubmit="processMobileMoney(event)">
+                        <div class="mb-3"><label class="form-label">Provider</label><select class="form-select" required><option>MTN MoMo</option><option>Airtel Money</option><option>Zamtel Kwacha</option></select></div>
+                        <div class="mb-3"><label class="form-label">Mobile Number</label><input type="tel" class="form-control" placeholder="0977XXXXXX" required></div>
+                        <div class="mb-3"><label class="form-label">Amount (ZMW)</label><input type="number" class="form-control" placeholder="0.00" required></div>
+                        <button type="submit" class="btn-modal-primary w-100">Send Money</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bill Payment Modal -->
+    <div class="modal fade" id="billPaymentModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title"><i class="fas fa-file-invoice" style="color:#ff8303;"></i> Pay Bills</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <form onsubmit="processBillPayment(event)">
+                        <div class="mb-3"><label class="form-label">Bill Type</label><select class="form-select" required><option>ZESCO Electricity</option><option>Lusaka Water</option><option>DStv</option><option>ZAMTEL</option><option>Airtel</option><option>MTN</option></select></div>
+                        <div class="mb-3"><label class="form-label">Account Number</label><input type="text" class="form-control" placeholder="Enter account number" required></div>
+                        <div class="mb-3"><label class="form-label">Amount (ZMW)</label><input type="number" class="form-control" placeholder="0.00" required></div>
+                        <button type="submit" class="btn-modal-primary w-100">Pay Bill</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Airtime Modal -->
+    <div class="modal fade" id="airtimeModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title"><i class="fas fa-phone" style="color:#ff8303;"></i> Buy Airtime</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <form onsubmit="processAirtime(event)">
+                        <div class="mb-3"><label class="form-label">Network</label><select class="form-select" required><option>MTN</option><option>Airtel</option><option>ZAMTEL</option></select></div>
+                        <div class="mb-3"><label class="form-label">Phone Number</label><input type="tel" class="form-control" placeholder="0977XXXXXX" required></div>
+                        <div class="mb-3"><label class="form-label">Amount</label><select class="form-select" required><option>K 5.00</option><option>K 10.00</option><option>K 20.00</option><option>K 50.00</option><option>K 100.00</option></select></div>
+                        <button type="submit" class="btn-modal-primary w-100">Buy Airtime</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loan Modal -->
+    <div class="modal fade" id="loanModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title"><i class="fas fa-hand-holding-dollar" style="color:#ff8303;"></i> Apply for Loan</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <form onsubmit="processLoanApplication(event)">
+                        <div class="mb-3"><label class="form-label">Loan Type</label><select class="form-select" id="loanTypeSelect" required><option value="">Select Loan Type...</option><option value="mortgage">Mortgage Loan</option><option value="personal">Personal Loan</option><option value="business">Business Loan</option><option value="education">Education Loan</option><option value="savings">Savings Loan</option><option value="salary-advance">Salary Advance</option><option value="building-materials">Building Materials</option><option value="friendly">Friendly Loan</option></select></div>
+                        <div class="mb-3"><label class="form-label">Amount (ZMW)</label><input type="number" class="form-control" placeholder="50000" required></div>
+                        <div class="mb-3"><label class="form-label">Purpose</label><textarea class="form-control" rows="3" placeholder="Describe why you need this loan..." required></textarea></div>
+                        <button type="submit" class="btn-modal-primary w-100">Submit Application</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statement Modal -->
+    <div class="modal fade" id="statementModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title"><i class="fas fa-file-invoice" style="color:#ff8303;"></i> E-Statement</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <form onsubmit="processStatement(event)">
+                        <div class="mb-3"><label class="form-label">Account</label><select class="form-select" required><option>Savings Account</option><option>Salary Account</option></select></div>
+                        <div class="mb-3"><label class="form-label">Period</label><select class="form-select" required><option>Last 30 days</option><option>Last 3 months</option><option>Last 6 months</option><option>Last 12 months</option></select></div>
+                        <div class="mb-3"><label class="form-label">Format</label><select class="form-select" required><option>PDF</option><option>CSV</option><option>Excel</option></select></div>
+                        <button type="submit" class="btn-modal-primary w-100">Download Statement</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== WHATSAPP FLOAT ===== -->
+    <a href="https://wa.me/260765921176" target="_blank" class="whatsapp-float" title="Chat with us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ============================================================
+        // ZNBS DASHBOARD - COMPLETE SCRIPT
+        // ============================================================
+
+        // ===== CHECK LOGIN =====
+        function checkLogin() {
+            const token = localStorage.getItem('znbs_token');
+            const loggedIn = localStorage.getItem('znbs_logged_in');
+            
+            if (!token || loggedIn !== 'true') {
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        }
+
+        // ===== LOAD USER =====
+        function loadUser() {
+            const userData = localStorage.getItem('znbs_user');
+            if (userData) {
+                try {
+                    const user = JSON.parse(userData);
+                    document.getElementById('userDisplay').textContent = `Welcome, ${user.name || 'User'}`;
+                    document.getElementById('userName').textContent = (user.name || 'User').split(' ')[0];
+                    document.getElementById('userAvatar').textContent = (user.name || 'User').charAt(0).toUpperCase();
+                    document.getElementById('userPhone').textContent = user.phone || '+260 971234567';
+                } catch (e) {}
+            }
+        }
+
+        // ===== SET DATE =====
+        function setCurrentDate() {
+            const now = new Date();
+            const options = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', options);
+        }
+
+        // ===== SECTION NAVIGATION =====
+        function showSection(section) {
+            document.querySelectorAll('[id^="section-"]').forEach(el => {
+                el.style.display = 'none';
+            });
+            const target = document.getElementById('section-' + section);
+            if (target) target.style.display = 'block';
+
+            document.querySelectorAll('.sidebar .nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelectorAll('.sidebar .nav-item').forEach(item => {
+                if (item.textContent.toLowerCase().includes(section.toLowerCase())) {
+                    item.classList.add('active');
+                }
+                if (section === 'dashboard' && item.textContent.trim() === 'Dashboard') {
+                    item.classList.add('active');
+                }
+            });
+
+            const titles = {
+                'dashboard': 'Dashboard',
+                'accounts': 'My Accounts',
+                'transactions': 'Transaction History',
+                'payments': 'Payments Hub',
+                'loans': 'Loan Products',
+                'analytics': 'Financial Analytics',
+                'settings': 'Account Settings',
+                'support': 'Customer Support'
+            };
+            
+            document.querySelector('.top-bar .page-title h4 span').textContent = titles[section] || 'Dashboard';
+            
+            const descs = {
+                'dashboard': 'Welcome back! Here\'s your financial overview',
+                'accounts': 'Overview of all your accounts',
+                'transactions': 'View all your transactions with filters',
+                'payments': 'Send money, pay bills, buy airtime',
+                'loans': 'Choose from our range of loan products',
+                'analytics': 'Visual insights into your finances',
+                'settings': 'Manage your account preferences',
+                'support': 'We\'re here to help you'
+            };
+            document.querySelector('.top-bar .page-title p').textContent = descs[section] || '';
+        }
+
+        // ===== NOTIFICATIONS =====
+        function toggleNotifications() {
+            document.getElementById('notifDropdown').classList.toggle('show');
+        }
+
+        document.addEventListener('click', function(e) {
+            const container = document.querySelector('.notification-bell');
+            if (container && !container.contains(e.target)) {
+                document.getElementById('notifDropdown').classList.remove('show');
+            }
+        });
+
+        // ===== OPEN MODAL =====
+        function openModal(modalId) {
+            const modal = new bootstrap.Modal(document.getElementById(modalId));
+            modal.show();
+        }
+
+        // ===== APPLY LOAN =====
+        function applyLoan(type) {
+            const loanNames = {
+                'mortgage': 'Mortgage Loan',
+                'personal': 'Personal Loan',
+                'business': 'Business Loan',
+                'education': 'Education Loan',
+                'savings': 'Savings Loan',
+                'salary-advance': 'Salary Advance',
+                'building-materials': 'Building Materials Loan',
+                'friendly': 'Friendly Loan'
+            };
+            const name = loanNames[type] || 'Loan';
+            
+            if (confirm(`📋 ${name} Application\n\nClick OK to proceed with your application.`)) {
+                const select = document.getElementById('loanTypeSelect');
+                if (select) {
+                    for (let option of select.options) {
+                        if (option.value === type) {
+                            option.selected = true;
+                            break;
+                        }
+                    }
+                }
+                openModal('loanModal');
+            }
+        }
+
+        // ===== PROCESS FUNCTIONS =====
+        function processTransfer(e) {
+            e.preventDefault();
+            alert('✅ Transfer initiated successfully!');
+            const modal = bootstrap.Modal.getInstance(document.getElementById('transferModal'));
+            if (modal) modal.hide();
+        }
+
+        function processMobileMoney(e) {
+            e.preventDefault();
+            alert('✅ Mobile Money sent successfully!');
+            const modal = bootstrap.Modal.getInstance(document.getElementById('mobileMoneyModal'));
+            if (modal) modal.hide();
+        }
+
+        function processBillPayment(e) {
+            e.preventDefault();
+            alert('✅ Bill payment successful!');
+            const modal = bootstrap.Modal.getInstance(document.getElementById('billPaymentModal'));
+            if (modal) modal.hide();
+        }
+
+        function processAirtime(e) {
+            e.preventDefault();
+            alert('✅ Airtime purchased successfully!');
+            const modal = bootstrap.Modal.getInstance(document.getElementById('airtimeModal'));
+            if (modal) modal.hide();
+        }
+
+        function processLoanApplication(e) {
+            e.preventDefault();
+            alert('✅ Loan application submitted! You will be contacted within 48 hours.');
+            const modal = bootstrap.Modal.getInstance(document.getElementById('loanModal'));
+            if (modal) modal.hide();
+        }
+
+        function processStatement(e) {
+            e.preventDefault();
+            alert('📄 Statement downloaded successfully!');
+            const modal = bootstrap.Modal.getInstance(document.getElementById('statementModal'));
+            if (modal) modal.hide();
+        }
+
+        // ===== TRANSACTION FILTERS =====
+        function searchTransactions() {
+            const search = document.getElementById('txSearch').value.toLowerCase();
+            const items = document.querySelectorAll('#transactionList .tx-item');
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                item.style.display = text.includes(search) ? '' : 'none';
+            });
+        }
+
+        function filterTransactions() {
+            const filter = document.getElementById('txFilter').value;
+            const items = document.querySelectorAll('#transactionList .tx-item');
+            items.forEach(item => {
+                if (filter === 'all') {
+                    item.style.display = '';
+                } else {
+                    const category = item.querySelector('.tx-category')?.textContent?.toLowerCase() || '';
+                    item.style.display = category.includes(filter) ? '' : 'none';
+                }
+            });
+        }
+
+        // ===== LOGOUT =====
+        function logoutUser() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('znbs_token');
+                localStorage.removeItem('znbs_user');
+                localStorage.removeItem('znbs_logged_in');
+                localStorage.removeItem('znbs_phone');
+                localStorage.removeItem('znbs_name');
+                sessionStorage.clear();
+                window.location.href = 'login.html';
+            }
+        }
+
+        // ===== AUTO-LOGOUT =====
+        let inactivityTimer;
+        const INACTIVITY_MS = 3 * 60 * 1000;
+
+        function resetInactivityTimer() {
+            clearTimeout(inactivityTimer);
+            inactivityTimer = setTimeout(() => {
+                alert('⚠️ Session expired due to inactivity. Please login again.');
+                logoutUser();
+            }, INACTIVITY_MS);
+        }
+
+        // ===== CHARTS =====
+        function initCharts() {
+            // Spending Chart
+            const ctx1 = document.getElementById('spendingChart');
+            if (ctx1) {
+                new Chart(ctx1, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Housing', 'Food', 'Transport', 'Bills', 'Entertainment', 'Savings'],
+                        datasets: [{
+                            data: [35, 25, 15, 12, 8, 5],
+                            backgroundColor: ['#ff8303', '#3498db', '#27ae60', '#f39c12', '#9b59b6', '#1abc9c'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { font: { size: 11, family: 'Montserrat' } }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Income vs Expenses
+            const ctx2 = document.getElementById('incomeExpenseChart');
+            if (ctx2) {
+                new Chart(ctx2, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [
+                            { label: 'Income', data: [12000, 14000, 13000, 16000, 15000, 18000], backgroundColor: 'rgba(39, 174, 96, 0.7)', borderColor: '#27ae60', borderWidth: 2 },
+                            { label: 'Expenses', data: [8000, 9000, 8500, 10000, 9500, 11000], backgroundColor: 'rgba(231, 76, 60, 0.7)', borderColor: '#e74c3c', borderWidth: 2 }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                labels: { font: { size: 11, family: 'Montserrat' } }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { callback: function(value) { return 'K' + value.toLocaleString(); } }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Savings Growth
+            const ctx3 = document.getElementById('savingsChart');
+            if (ctx3) {
+                new Chart(ctx3, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Savings',
+                            data: [5000, 5500, 6000, 6500, 7000, 7400],
+                            borderColor: '#1abc9c',
+                            backgroundColor: 'rgba(26, 188, 156, 0.1)',
+                            tension: 0.4,
+                            fill: true,
+                            borderWidth: 3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                labels: { font: { size: 11, family: 'Montserrat' } }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { callback: function(value) { return 'K' + value.toLocaleString(); } }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!checkLogin()) return;
+            
+            loadUser();
+            setCurrentDate();
+            showSection('dashboard');
+            initCharts();
+            resetInactivityTimer();
+            
+            // Track activity
+            document.addEventListener('click', resetInactivityTimer);
+            document.addEventListener('keydown', resetInactivityTimer);
+            document.addEventListener('scroll', resetInactivityTimer);
+            document.addEventListener('mousemove', resetInactivityTimer);
+            
+            document.addEventListener('visibilitychange', function() {
+                if (document.hidden) {
+                    clearTimeout(inactivityTimer);
+                } else {
+                    resetInactivityTimer();
+                }
+            });
+            
+            console.log('🏦 ZNBS Dashboard Loaded');
+            console.log('📱 WhatsApp: +260765921176');
+            console.log('✅ All features are working!');
+        });
+    </script>
+</body>
+</html>
