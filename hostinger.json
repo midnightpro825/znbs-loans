@@ -1,0 +1,11 @@
+﻿{
+  "name": "znbs-banking",
+  "version": "1.0.0",
+  "framework": "nodejs",
+  "nodeVersion": "18",
+  "entryPoint": "server.js",
+  "env": {
+    "NODE_ENV": "production",
+    "PORT": "5000"
+  }
+}

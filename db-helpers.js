@@ -301,3 +301,4 @@ module.exports = {
     getLogs,
     clearLogs
 };
+

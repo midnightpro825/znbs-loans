@@ -1,0 +1,5 @@
+﻿{
+  "framework": "express",
+  "entryPoint": "server.js",
+  "nodeVersion": "18"
+}

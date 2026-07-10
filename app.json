@@ -1,0 +1,17 @@
+﻿{
+  "name": "znbs-banking",
+  "scripts": {
+    "build": "npm install",
+    "start": "node server.js"
+  },
+  "env": {
+    "NODE_ENV": "production",
+    "PORT": "5000"
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic-xxs"
+    }
+  }
+}

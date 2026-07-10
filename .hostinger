@@ -1,0 +1,3 @@
+﻿framework: express
+node_version: 18
+entry_point: server.js

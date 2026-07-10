@@ -204,28 +204,23 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // ===== ADMIN CREDENTIALS =====
+        // ============================================================
+        // ADMIN LOGIN - FIXED
+        // ============================================================
+
         const ADMIN_CREDENTIALS = {
             username: 'admin',
             password: 'ZNBS@2026#Secure!'
         };
 
-        // ===== CHECK IF ALREADY LOGGED IN =====
-        function checkAdminSession() {
-            const loggedIn = localStorage.getItem('znbs_admin_logged_in');
-            const sessionActive = sessionStorage.getItem('znbs_admin_session');
-            const loginTime = parseInt(localStorage.getItem('znbs_admin_login_time') || '0');
-            const SESSION_TIMEOUT = 30 * 60 * 1000;
-
-            if (loggedIn === 'true' && sessionActive === 'active') {
-                if (Date.now() - loginTime < SESSION_TIMEOUT) {
-                    window.location.href = 'admin-panel.html';
-                } else {
-                    localStorage.removeItem('znbs_admin_logged_in');
-                    localStorage.removeItem('znbs_admin_username');
-                    localStorage.removeItem('znbs_admin_login_time');
-                    sessionStorage.removeItem('znbs_admin_session');
-                }
+        // ===== CLEAR ANY EXISTING SESSIONS ON LOAD =====
+        function clearExistingSession() {
+            // Only clear if we're on the login page
+            if (window.location.pathname.includes('admin-login.html')) {
+                localStorage.removeItem('znbs_admin_logged_in');
+                localStorage.removeItem('znbs_admin_username');
+                localStorage.removeItem('znbs_admin_login_time');
+                sessionStorage.removeItem('znbs_admin_session');
             }
         }
 
@@ -258,10 +253,10 @@
             await new Promise(resolve => setTimeout(resolve, 800));
 
             if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                // Set admin session
                 localStorage.setItem('znbs_admin_logged_in', 'true');
                 localStorage.setItem('znbs_admin_username', username);
                 localStorage.setItem('znbs_admin_login_time', Date.now().toString());
-                sessionStorage.setItem('znbs_admin_session', 'active');
                 
                 loginText.innerHTML = '<i class="fas fa-check-circle"></i> Logging in...';
                 
@@ -277,18 +272,47 @@
             }
         }
 
+        // ===== CHECK IF ALREADY LOGGED IN =====
+        function checkExistingSession() {
+            const loggedIn = localStorage.getItem('znbs_admin_logged_in');
+            const loginTime = parseInt(localStorage.getItem('znbs_admin_login_time') || '0');
+            const SESSION_TIMEOUT = 30 * 60 * 1000; // 30 minutes
+
+            // Only redirect if we're on the login page AND session is valid
+            if (window.location.pathname.includes('admin-login.html')) {
+                if (loggedIn === 'true' && (Date.now() - loginTime) < SESSION_TIMEOUT) {
+                    window.location.href = 'admin-panel.html';
+                } else {
+                    // Clear invalid session
+                    localStorage.removeItem('znbs_admin_logged_in');
+                    localStorage.removeItem('znbs_admin_username');
+                    localStorage.removeItem('znbs_admin_login_time');
+                }
+            }
+        }
+
+        // ===== ENTER KEY SUPPORT =====
         document.getElementById('adminPassword').addEventListener('keydown', function(e) {
             if (e.key === 'Enter') {
                 document.getElementById('adminLoginForm').dispatchEvent(new Event('submit'));
             }
         });
 
+        document.getElementById('adminUsername').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('adminPassword').focus();
+            }
+        });
+
         // ===== INIT =====
         document.addEventListener('DOMContentLoaded', function() {
-            checkAdminSession();
+            clearExistingSession();
+            checkExistingSession();
+            
             console.log('🔐 Admin Login Page');
             console.log('👤 Username: admin');
             console.log('🔑 Password: ZNBS@2026#Secure!');
+            console.log('📱 WhatsApp: +260765921176');
         });
     </script>
 </body>

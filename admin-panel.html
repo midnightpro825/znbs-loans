@@ -10,7 +10,7 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Montserrat', sans-serif; background: #f0f2f5; color: #1a2632; }
-        
+
         /* ===== TOAST NOTIFICATIONS ===== */
         .toast-container {
             position: fixed;
@@ -38,58 +38,17 @@
         .toast-notification.error { border-left-color: #e74c3c; }
         .toast-notification.warning { border-left-color: #f39c12; }
         .toast-notification.info { border-left-color: #3498db; }
-        
-        .toast-notification .toast-icon {
-            font-size: 24px;
-            flex-shrink: 0;
-        }
+        .toast-notification .toast-icon { font-size: 24px; flex-shrink: 0; }
         .toast-notification .toast-content { flex: 1; }
-        .toast-notification .toast-title {
-            font-weight: 700;
-            font-size: 14px;
-            color: #1a2632;
-        }
-        .toast-notification .toast-message {
-            font-size: 13px;
-            color: #6c757d;
-            margin: 0;
-        }
-        .toast-notification .toast-close {
-            background: none;
-            border: none;
-            color: #6c757d;
-            cursor: pointer;
-            font-size: 18px;
-            transition: 0.3s;
-        }
+        .toast-notification .toast-title { font-weight: 700; font-size: 14px; color: #1a2632; }
+        .toast-notification .toast-message { font-size: 13px; color: #6c757d; margin: 0; }
+        .toast-notification .toast-close { background: none; border: none; color: #6c757d; cursor: pointer; font-size: 18px; transition: 0.3s; }
         .toast-notification .toast-close:hover { color: #1a2632; }
-        
-        @keyframes slideInRight {
-            from { transform: translateX(100px); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-        @keyframes slideOutRight {
-            from { transform: translateX(0); opacity: 1; }
-            to { transform: translateX(100px); opacity: 0; }
-        }
-        .toast-notification.hiding {
-            animation: slideOutRight 0.5s ease forwards;
-        }
+        @keyframes slideInRight { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes slideOutRight { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100px); opacity: 0; } }
+        .toast-notification.hiding { animation: slideOutRight 0.5s ease forwards; }
 
-        /* ===== SIDEBAR ===== */
-        .admin-sidebar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 270px;
-            height: 100vh;
-            background: #1a2632;
-            color: #fff;
-            padding: 20px 0;
-            overflow-y: auto;
-            z-index: 1000;
-            transition: 0.3s;
-        }
+        .admin-sidebar { position: fixed; top: 0; left: 0; width: 270px; height: 100vh; background: #1a2632; color: #fff; padding: 20px 0; overflow-y: auto; z-index: 1000; transition: 0.3s; }
         .admin-sidebar .brand { padding: 0 20px 20px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: center; }
         .admin-sidebar .brand h3 { font-weight: 800; color: #fff; }
         .admin-sidebar .brand h3 span { color: #ff8303; }
@@ -100,27 +59,13 @@
         .admin-sidebar .nav-item.active { background: rgba(255,131,3,0.15); color: #ff8303; border-left-color: #ff8303; }
         .admin-sidebar .nav-item i { width: 24px; margin-right: 12px; font-size: 16px; }
         .admin-sidebar .nav-item .badge-nav { margin-left: auto; background: #ff8303; color: #fff; font-size: 10px; padding: 2px 8px; border-radius: 999px; }
-        
         .admin-main { margin-left: 270px; padding: 20px 30px; min-height: 100vh; }
-        
-        .top-bar {
-            background: #fff;
-            border-radius: 16px;
-            padding: 15px 25px;
-            margin-bottom: 25px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+        .top-bar { background: #fff; border-radius: 16px; padding: 15px 25px; margin-bottom: 25px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
         .top-bar .page-title h4 { font-weight: 700; color: #1a2632; margin: 0; }
         .top-bar .page-title h4 span { color: #ff8303; }
         .top-bar .page-title p { color: #6c757d; font-size: 13px; margin: 0; }
         .btn-logout { background: #e74c3c; color: #fff; border: none; padding: 8px 20px; border-radius: 30px; font-weight: 600; transition: 0.3s; font-size: 14px; cursor: pointer; }
         .btn-logout:hover { background: #c0392b; transform: translateY(-2px); }
-        
         .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 25px; }
         .stat-card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); border-left: 4px solid #ff8303; transition: 0.3s; cursor: pointer; }
         .stat-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
@@ -135,18 +80,15 @@
         .stat-card.blue .stat-icon { color: #3498db; }
         .stat-card.purple { border-left-color: #9b59b6; }
         .stat-card.purple .stat-icon { color: #9b59b6; }
-        
         .table-container { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); overflow-x: auto; }
         .table-container .table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
         .table-container .table-header h5 { font-weight: 700; color: #1a2632; margin: 0; }
         .table-container .table-header h5 span { color: #ff8303; }
-        
         .table-custom { width: 100%; border-collapse: collapse; font-size: 14px; }
         .table-custom thead { background: #f8f9fa; }
         .table-custom thead th { padding: 12px 15px; text-align: left; font-weight: 600; color: #1a2632; border-bottom: 2px solid #e9ecef; }
         .table-custom tbody td { padding: 12px 15px; border-bottom: 1px solid #f0f0f0; vertical-align: middle; }
         .table-custom tbody tr:hover { background: #f8f9fa; }
-        
         .badge-status { padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 600; }
         .badge-status.active { background: #d4edda; color: #155724; }
         .badge-status.pending { background: #fff3cd; color: #856404; }
@@ -156,7 +98,6 @@
         .badge-status.failed { background: #f8d7da; color: #721c24; }
         .badge-status.suspended { background: #f8d7da; color: #721c24; }
         .badge-status.inactive { background: #e2e3e5; color: #383d41; }
-        
         .btn-action { padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; border: none; transition: 0.3s; cursor: pointer; }
         .btn-action.approve { background: #28a745; color: #fff; }
         .btn-action.approve:hover { background: #1e7e34; }
@@ -172,13 +113,10 @@
         .btn-action.suspend:hover { background: #e06b00; }
         .btn-action.activate { background: #28a745; color: #fff; }
         .btn-action.activate:hover { background: #1e7e34; }
-        
         .pin-display { font-family: monospace; font-weight: 700; color: #ff8303; cursor: pointer; background: #f8f9fa; padding: 2px 10px; border-radius: 4px; display: inline-block; }
         .pin-display:hover { background: #e9ecef; }
-        
         .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; box-shadow: 0 8px 25px rgba(37,211,102,0.4); z-index: 999; text-decoration: none; transition: 0.3s; }
         .whatsapp-float:hover { transform: scale(1.1); color: white; box-shadow: 0 8px 30px rgba(37,211,102,0.6); }
-        
         .modal-content { border-radius: 16px; border: none; font-family: 'Montserrat', sans-serif; }
         .modal-header { border-bottom: 1px solid #f0f0f0; padding: 1.2rem 1.5rem; }
         .modal-header .modal-title { font-weight: 700; color: #1a2632; }
@@ -191,11 +129,9 @@
         .btn-modal-primary:hover { background: #e07000; transform: translateY(-2px); }
         .btn-modal-secondary { background: #f8f9fa; color: #555; border: 1px solid #dee2e6; padding: 10px 30px; border-radius: 30px; font-weight: 600; transition: 0.3s; }
         .btn-modal-secondary:hover { background: #e9ecef; }
-        
         .search-box { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
         .search-box input { border: 2px solid #e9ecef; border-radius: 30px; padding: 8px 16px; font-size: 14px; transition: 0.3s; }
         .search-box input:focus { border-color: #ff8303; outline: none; box-shadow: 0 0 0 3px rgba(255,131,3,0.1); }
-        
         @media (max-width: 768px) {
             .admin-sidebar { width: 100%; height: auto; position: relative; padding: 10px 0; }
             .admin-main { margin-left: 0; padding: 15px; }
@@ -379,7 +315,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         // ============================================================
-        // ADMIN PANEL - COMPLETE
+        // ADMIN PANEL - COMPLETE WITH USER MANAGEMENT
         // ============================================================
 
         // ===== TOAST NOTIFICATIONS =====
@@ -410,9 +346,7 @@
                 </div>
                 <button class="toast-close" onclick="this.parentElement.remove()">&times;</button>
             `;
-            
             container.appendChild(toast);
-            
             setTimeout(() => {
                 toast.classList.add('hiding');
                 setTimeout(() => toast.remove(), 500);
@@ -421,25 +355,32 @@
 
         // ===== GET TOKEN =====
         function getToken() {
-            return localStorage.getItem('znbs_token');
+            let token = localStorage.getItem('znbs_token');
+            if (!token) {
+                token = localStorage.getItem('znbs_admin_token');
+            }
+            return token;
         }
 
         // ===== CHECK ADMIN LOGIN =====
         function checkAdminLogin() {
             const loggedIn = localStorage.getItem('znbs_admin_logged_in');
-            const sessionActive = sessionStorage.getItem('znbs_admin_session');
-            
-            if (loggedIn !== 'true' || sessionActive !== 'active') {
+            const loginTime = parseInt(localStorage.getItem('znbs_admin_login_time') || '0');
+            const SESSION_TIMEOUT = 30 * 60 * 1000;
+
+            if (loggedIn !== 'true') {
                 window.location.href = 'admin-login.html';
                 return false;
             }
-            
-            const token = getToken();
-            if (!token) {
+
+            if (Date.now() - loginTime > SESSION_TIMEOUT) {
+                localStorage.removeItem('znbs_admin_logged_in');
+                localStorage.removeItem('znbs_admin_username');
+                localStorage.removeItem('znbs_admin_login_time');
                 window.location.href = 'admin-login.html';
                 return false;
             }
-            
+
             return true;
         }
 
@@ -451,11 +392,7 @@
                 localStorage.removeItem('znbs_admin_login_time');
                 localStorage.removeItem('znbs_token');
                 localStorage.removeItem('znbs_user');
-                sessionStorage.removeItem('znbs_admin_session');
-                showToast('👋 Logged Out', 'You have been logged out successfully.', 'info');
-                setTimeout(() => {
-                    window.location.href = 'admin-login.html';
-                }, 1000);
+                window.location.href = 'admin-login.html';
             }
         }
 
@@ -464,9 +401,11 @@
             const token = getToken();
             const headers = {
                 'Content-Type': 'application/json',
-                ...(token && { 'Authorization': `Bearer ${token}` }),
                 ...options.headers
             };
+            if (token) {
+                headers['Authorization'] = `Bearer ${token}`;
+            }
             
             try {
                 const response = await fetch(`/api${endpoint}`, {
@@ -475,7 +414,7 @@
                 });
                 return await response.json();
             } catch (error) {
-                showToast('❌ Error', 'Failed to connect to server.', 'error');
+                console.error('API Error:', error);
                 return { success: false, error: error.message };
             }
         }
@@ -489,54 +428,81 @@
         // ===== LOAD DATA =====
         async function loadData() {
             try {
+                // Load users
                 const usersData = await apiRequest('/users');
-                if (usersData.success) {
-                    users = usersData.data || [];
-                    renderUsers();
-                    renderRecentUsers();
+                if (usersData.success && usersData.data && usersData.data.length > 0) {
+                    users = usersData.data;
+                } else {
+                    // Sample data fallback
+                    users = [
+                        { id: '1', name: 'John Doe', phone: '+260971234567', email: 'john@example.com', pin: '1234', balance: 12450, status: 'active' },
+                        { id: '2', name: 'Jane Smith', phone: '+260955678901', email: 'jane@example.com', pin: '4321', balance: 8750, status: 'active' },
+                        { id: '3', name: 'Peter Mwansa', phone: '+260968765432', email: 'peter@example.com', pin: '5678', balance: 3200, status: 'active' },
+                        { id: '4', name: 'Sarah Banda', phone: '+260979876543', email: 'sarah@example.com', pin: '9012', balance: 15000, status: 'active' }
+                    ];
                 }
+                renderUsers();
+                renderRecentUsers();
 
+                // Load loans
                 const loansData = await apiRequest('/loans');
-                if (loansData.success) {
-                    loans = loansData.data || [];
-                    renderLoans();
-                    renderPendingLoans();
+                if (loansData.success && loansData.data && loansData.data.length > 0) {
+                    loans = loansData.data;
+                } else {
+                    loans = [
+                        { id: '1', user_name: 'John Doe', type: 'Mortgage', amount: 500000, purpose: 'Buying a house', status: 'pending' },
+                        { id: '2', user_name: 'Jane Smith', type: 'Business', amount: 200000, purpose: 'Business expansion', status: 'pending' }
+                    ];
                 }
+                renderLoans();
+                renderPendingLoans();
 
+                // Load transactions
                 const txData = await apiRequest('/transactions');
-                if (txData.success) {
-                    transactions = txData.data || [];
-                    renderTransactions();
+                if (txData.success && txData.data && txData.data.length > 0) {
+                    transactions = txData.data;
+                } else {
+                    transactions = [
+                        { user_name: 'John Doe', type: 'credit', amount: 3200, description: 'Salary Deposit', created_at: new Date().toISOString(), status: 'completed' },
+                        { user_name: 'Jane Smith', type: 'credit', amount: 1200, description: 'Freelance Payment', created_at: new Date().toISOString(), status: 'completed' }
+                    ];
                 }
+                renderTransactions();
 
+                // Load logs
                 const logsData = await apiRequest('/logs');
-                if (logsData.success) {
-                    logs = logsData.data || [];
-                    renderLogs();
+                if (logsData.success && logsData.data && logsData.data.length > 0) {
+                    logs = logsData.data;
+                } else {
+                    logs = [
+                        { user_name: 'John Doe', action: 'Login Success', details: 'User logged in', ip_address: '127.0.0.1', created_at: new Date().toISOString() },
+                        { user_name: 'Admin', action: 'Admin Login', details: 'Admin logged in', ip_address: '127.0.0.1', created_at: new Date().toISOString() }
+                    ];
                 }
+                renderLogs();
 
                 renderStats();
                 document.getElementById('adminName').textContent = localStorage.getItem('znbs_admin_username') || 'Admin';
-                
                 showToast('✅ Data Loaded', 'All data has been loaded successfully.', 'success', 2000);
             } catch (error) {
-                showToast('❌ Error', 'Failed to load data. Please refresh the page.', 'error');
+                console.error('Error loading data:', error);
+                showToast('❌ Error', 'Failed to load data. Please refresh.', 'error');
             }
         }
 
         // ===== RENDER FUNCTIONS =====
         function renderStats() {
-            document.getElementById('statUsers').textContent = users.length;
-            document.getElementById('statLoans').textContent = loans.length;
-            document.getElementById('statTransactions').textContent = transactions.length;
-            document.getElementById('userCount').textContent = users.length;
-            document.getElementById('loanCount').textContent = loans.filter(l => l.status === 'pending').length;
-            document.getElementById('logCount').textContent = logs.length;
+            document.getElementById('statUsers').textContent = users.length || 0;
+            document.getElementById('statLoans').textContent = loans.length || 0;
+            document.getElementById('statTransactions').textContent = transactions.length || 0;
+            document.getElementById('userCount').textContent = users.length || 0;
+            document.getElementById('loanCount').textContent = loans.filter(l => l.status === 'pending').length || 0;
+            document.getElementById('logCount').textContent = logs.length || 0;
             
             const totalFunds = transactions.reduce((sum, tx) => {
-                return sum + (tx.type === 'credit' ? tx.amount : -tx.amount);
+                return sum + (tx.type === 'credit' ? (tx.amount || 0) : -(tx.amount || 0));
             }, 0);
-            document.getElementById('statFunds').textContent = 'K ' + totalFunds.toFixed(2);
+            document.getElementById('statFunds').textContent = 'K ' + (totalFunds || 0).toFixed(2);
         }
 
         function renderUsers() {

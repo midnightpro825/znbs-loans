@@ -1,0 +1,77 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "John Doe",
+      "phone": "+260971234567",
+      "email": "john@example.com",
+      "pin": "1234",
+      "balance": 12450,
+      "status": "active"
+    },
+    {
+      "id": "2",
+      "name": "Jane Smith",
+      "phone": "+260955678901",
+      "email": "jane@example.com",
+      "pin": "4321",
+      "balance": 8750,
+      "status": "active"
+    },
+    {
+      "id": "3",
+      "name": "Peter Mwansa",
+      "phone": "+260968765432",
+      "email": "peter@example.com",
+      "pin": "5678",
+      "balance": 3200,
+      "status": "active"
+    },
+    {
+      "id": "4",
+      "name": "Sarah Banda",
+      "phone": "+260979876543",
+      "email": "sarah@example.com",
+      "pin": "9012",
+      "balance": 15000,
+      "status": "active"
+    },
+    {
+      "id": "e052d363-97b0-45e3-a2ff-38e92d548445",
+      "name": "ZNBS User",
+      "phone": "+2609074489234",
+      "pin": "2345",
+      "balance": 1000,
+      "status": "active"
+    },
+    {
+      "id": "081a0120-62ab-4282-b757-1a4c7bb74622",
+      "name": "ZNBS User",
+      "phone": "+260777333000",
+      "pin": "0000",
+      "balance": 1000,
+      "status": "active"
+    }
+  ],
+  "loans": [
+    {
+      "id": "1",
+      "user_name": "John Doe",
+      "type": "Mortgage",
+      "amount": 500000,
+      "purpose": "Buying a house",
+      "status": "pending"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "1",
+      "user_name": "John Doe",
+      "type": "credit",
+      "amount": 3200,
+      "description": "Salary Deposit",
+      "status": "completed"
+    }
+  ],
+  "logs": []
+}
